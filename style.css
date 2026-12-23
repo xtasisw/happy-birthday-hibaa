@@ -1,0 +1,40 @@
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{background:url(images/cardboard.jpg);height:100vh;height:100dvh;overflow:hidden;font-family:Georgia,serif}
+#stage{perspective:2600px;filter:drop-shadow(0 14px 22px #3a220f80);position:absolute;left:50%;top:50%;width:1366px;height:768px}
+.slide{position:absolute;inset:0;visibility:hidden;isolation:isolate;border-radius:14px;overflow:hidden;background:#fbd3e2}
+.slide.on{visibility:visible;z-index:1}
+.slide.flip{z-index:2;transform-origin:0 50%;backface-visibility:hidden;animation:flip 1.2s cubic-bezier(.6,.05,.3,1) forwards}
+@keyframes flip{40%{box-shadow:30px 0 50px #3a220f66;filter:brightness(.95)}to{transform:rotateY(-105deg);filter:brightness(.7)}}
+.slide img{position:absolute;-webkit-user-drag:none;user-select:none}.bg{inset:0;width:1366px;height:768px}
+button{font:inherit;cursor:pointer}.hot,.pic{position:absolute;background:none;border:0;border-radius:50px}
+.hot:hover{background:#fff3}.hot:focus-visible,.pic:focus-visible{outline:4px solid #d65c93}
+.pic img{position:static;display:block}.song{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -10px}}
+.candle{position:absolute;width:24px;height:250px;touch-action:none;cursor:grab;transform-origin:50% 100%}
+.candle img{left:0;width:100%;pointer-events:none}.candle .s{bottom:0;height:192px}
+.candle .f{top:0;height:58px;transform-origin:50% 100%;transition:.5s}
+.candle.placed{scale:.6;transition:left .2s,top .2s,scale .2s}.candle.drag{cursor:grabbing;transition:none}
+.candle:before{content:"";position:absolute;inset:-5px -16px}
+.decor .f{opacity:0}.lit .f{animation:flick .18s infinite alternate}@keyframes flick{to{transform:scale(.92,1.08) rotate(3deg)}}
+.out .f{animation:none;opacity:0;scale:0}
+.smoke{position:absolute;left:4px;top:35px;width:16px;height:16px;border-radius:50%;background:#998c91;filter:blur(5px);animation:smoke 2.2s forwards}
+@keyframes smoke{to{transform:translate(14px,-90px) scale(2.8);opacity:0}}
+#panel{position:absolute;left:640px;width:420px;bottom:12px;text-align:center;font-size:20px;display:grid;gap:8px;justify-items:center}
+#panel button,#scrollNext{background:#f4b4d5;border:0;border-radius:30px;padding:10px 22px;color:#3b1727}
+.bit{position:absolute;top:-30px;font-size:26px;animation:fall 3.5s linear forwards}@keyframes fall{to{transform:translateY(820px) rotate(360deg)}}
+.line{clip-path:inset(0 100% 0 0)}.on .line{animation:type var(--t) steps(var(--n)) var(--d,.8s) forwards}@keyframes type{to{clip-path:inset(0)}}
+#choso{left:50%;bottom:0;height:690px;translate:-50% 0;pointer-events:none}
+#scroll{display:none;z-index:3;position:absolute;inset:0;overflow-y:auto;background:url(images/cardboard.jpg);text-align:center;padding:12px 0 40px}
+.col{width:100%;max-width:920px;margin:0 auto 12px;overflow:hidden;position:relative}.col img{position:absolute;width:214%;max-width:none}
+.a{aspect-ratio:638/698}.a img{left:-5%;top:-10%}.b{aspect-ratio:638/560}.b img{left:-108%;top:0}
+.a img{width:214.1%}
+.phone #scroll{display:block;touch-action:pan-x pan-y;overscroll-behavior:contain}
+.phone #panel{font-size:30px;left:560px;width:520px}.phone #scrollNext{font-size:32px}
+button,.song{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.card{position:absolute;padding:0;border:0;background:none;perspective:1200px;animation:float 6s ease-in-out infinite}
+.card span{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.25,1)}
+.card span img{inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.card span .back{inset:auto;transform:rotateY(180deg)}.card.turned span{transform:rotateY(180deg)}
+.song{cursor:pointer}.song.playing{scale:1.05;filter:drop-shadow(0 0 14px #e9689f)}
+html{overflow:hidden}
+#view{position:fixed;inset:0;overflow:hidden;contain:strict}
